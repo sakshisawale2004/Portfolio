@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakshi Savle — Robotics Engineer | Robotics Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E11;
+  --panel:#10151A;
+  --panel-2:#141B21;
+  --line:#232C33;
+  --line-bright:#3A464F;
+  --amber:#D98E3E;
+  --amber-dim:#8A5E2C;
+  --signal:#79E0A8;
+  --text:#E7ECEF;
+  --text-dim:#8FA0A8;
+  --text-faint:#586269;
+  --mono:'JetBrains Mono', monospace;
+  --display:'Space Grotesk', sans-serif;
+  --body:'Inter', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--body);
+  line-height:1.6;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:48px 48px;
+  background-attachment:fixed;
+  background-position:-1px -1px;
+}
+@media(prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+::selection{background:var(--amber); color:#0A0E11;}
+a{color:inherit;}
+img{max-width:100%;display:block;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+.mono{font-family:var(--mono);}
+
+/* ---------- utility: module tag ---------- */
+.tag{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--amber);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:18px;
+}
+.tag::before{
+  content:'';
+  width:7px;height:7px;
+  background:var(--amber);
+  display:inline-block;
+  border-radius:1px;
+}
+
+/* ---------- nav ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(10,14,17,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+nav{
+  max-width:1120px;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.logo{
+  font-family:var(--mono);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:0.02em;
+  display:flex;align-items:center;gap:10px;
+}
+.logo .dot{width:8px;height:8px;background:var(--signal);border-radius:50%;box-shadow:0 0 8px var(--signal);animation:blink 2.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.35;}}
+.navlinks{display:flex;gap:28px;font-family:var(--mono);font-size:12px;letter-spacing:0.04em;}
+.navlinks a{color:var(--text-dim);text-decoration:none;transition:color .2s;position:relative;}
+.navlinks a:hover{color:var(--amber);}
+.navlinks a:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
+.navlinks .num{color:var(--text-faint);margin-right:4px;}
+@media(max-width:760px){.navlinks{display:none;}}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 64px;position:relative;}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start;}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;}}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--signal);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:20px;}
+h1.name{
+  font-family:var(--display);
+  font-size:clamp(40px,6.4vw,72px);
+  font-weight:700;
+  line-height:0.98;
+  letter-spacing:-0.02em;
+  margin-bottom:16px;
+}
+h1.name span{color:var(--amber);}
+.role{
+  font-family:var(--mono);
+  font-size:16px;
+  color:var(--text-dim);
+  margin-bottom:28px;
+}
+.hero-desc{max-width:520px;color:var(--text-dim);font-size:16px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{
+  font-family:var(--mono);
+  font-size:13px;
+  padding:12px 20px;
+  border:1px solid var(--line-bright);
+  background:transparent;
+  color:var(--text);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:all .2s;
+  cursor:pointer;
+}
+.btn:hover{border-color:var(--amber);color:var(--amber);}
+.btn.primary{background:var(--amber);color:#0A0E11;border-color:var(--amber);font-weight:600;}
+.btn.primary:hover{background:#e6a05a;color:#0A0E11;}
+
+/* terminal panel */
+.terminal{
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-family:var(--mono);
+  font-size:12.5px;
+}
+.terminal .bar{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;
+  border-bottom:1px solid var(--line);
+  color:var(--text-faint);
+}
+.terminal .bar span{width:9px;height:9px;border-radius:50%;background:var(--line-bright);}
+.terminal .body{padding:18px 18px 20px;}
+.terminal .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);color:var(--text-dim);}
+.terminal .row:last-child{border-bottom:none;}
+.terminal .row b{color:var(--text);font-weight:500;}
+.terminal .row .ok{color:var(--signal);}
+.terminal .prompt{margin-top:14px;color:var(--text-faint);}
+.terminal .prompt .cursor{display:inline-block;width:7px;height:14px;background:var(--amber);vertical-align:middle;animation:blink 1s step-end infinite;margin-left:2px;}
+
+/* ---------- section shell ---------- */
+section{padding:96px 0;border-top:1px solid var(--line);}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;gap:24px;flex-wrap:wrap;}
+h2.sec-title{
+  font-family:var(--display);
+  font-size:clamp(28px,4vw,40px);
+  font-weight:600;
+  letter-spacing:-0.01em;
+}
+.sec-note{font-family:var(--mono);font-size:12px;color:var(--text-faint);max-width:280px;text-align:right;}
+@media(max-width:640px){.sec-note{text-align:left;}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
+.about-grid p{color:var(--text-dim);margin-bottom:16px;font-size:15.5px;}
+.about-grid p b{color:var(--text);font-weight:600;}
+.stat-block{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+.stat{background:var(--panel);padding:24px 20px;}
+.stat .n{font-family:var(--display);font-size:32px;font-weight:700;color:var(--amber);}
+.stat .l{font-family:var(--mono);font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;margin-top:6px;}
+
+/* ---------- experience ---------- */
+.exp-list{border-top:1px solid var(--line);}
+.exp-item{
+  display:grid;grid-template-columns:140px 1fr 1fr;gap:24px;
+  padding:26px 0;border-bottom:1px solid var(--line);
+}
+@media(max-width:760px){.exp-item{grid-template-columns:1fr;gap:6px;}}
+.exp-item .when{font-family:var(--mono);font-size:12px;color:var(--text-faint);padding-top:3px;}
+.exp-item .role-name{font-family:var(--display);font-size:19px;font-weight:600;margin-bottom:4px;}
+.exp-item .org{font-family:var(--mono);font-size:12px;color:var(--signal);margin-bottom:10px;}
+.exp-item .desc{color:var(--text-dim);font-size:14.5px;}
+.exp-item .desc ul{padding-left:16px;}
+.exp-item .desc li{margin-bottom:4px;}
+
+/* ---------- projects ---------- */
+.project{
+  border:1px solid var(--line);
+  background:var(--panel);
+  margin-bottom:28px;
+}
+.project-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 26px;border-bottom:1px solid var(--line);
+  flex-wrap:wrap;gap:12px;
+}
+.project-head h3{font-family:var(--display);font-size:24px;font-weight:600;}
+.project-head .stack{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.03em;
+  padding:5px 10px;border:1px solid var(--line-bright);color:var(--text-dim);
+  text-transform:uppercase;
+}
+.project-body{padding:26px;}
+.project-media{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px;}
+@media(max-width:700px){.project-media{grid-template-columns:1fr;}}
+.media-frame{
+  border:1px solid var(--line);
+  background:#000;
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+}
+.media-frame img, .media-frame video{width:100%;height:100%;object-fit:cover;display:block;}
+.media-frame .cap{
+  position:absolute;bottom:0;left:0;right:0;
+  font-family:var(--mono);font-size:10px;color:var(--text-dim);
+  background:linear-gradient(transparent, rgba(0,0,0,0.85));
+  padding:20px 10px 8px;letter-spacing:0.03em;text-transform:uppercase;
+}
+.media-frame.video-frame{cursor:pointer;}
+.media-frame.video-frame .playbtn{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(10,14,17,0.25);transition:background .2s;
+}
+.media-frame.video-frame .playbtn::after{
+  content:'';width:0;height:0;
+  border-left:16px solid #0A0E11;
+  border-top:10px solid transparent;border-bottom:10px solid transparent;
+  margin-left:4px;
+}
+.media-frame.video-frame .playbtn .circle{
+  width:56px;height:56px;border-radius:50%;background:var(--amber);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 8px rgba(217,142,62,0.15);
+}
+.media-frame.video-frame:hover .playbtn{background:rgba(10,14,17,0.05);}
+.project-desc{color:var(--text-dim);font-size:15px;margin-bottom:18px;}
+.project-desc b{color:var(--text);}
+.phase-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px;}
+.phase{background:var(--panel-2);padding:16px 18px;}
+.phase .ph-num{font-family:var(--mono);font-size:10px;color:var(--amber);letter-spacing:0.08em;margin-bottom:6px;}
+.phase .ph-title{font-family:var(--display);font-weight:600;font-size:14.5px;margin-bottom:6px;}
+.phase .ph-desc{font-size:12.5px;color:var(--text-dim);}
+
+/* ---------- publications ---------- */
+.pub{
+  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
+  padding:22px 26px;border:1px solid var(--line);background:var(--panel);
+  margin-bottom:14px;flex-wrap:wrap;
+}
+.pub-meta{font-family:var(--mono);font-size:11px;color:var(--text-faint);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em;}
+.pub-title{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:6px;}
+.pub-authors{font-size:13px;color:var(--text-dim);}
+.pub-doi{font-family:var(--mono);font-size:11px;color:var(--signal);text-decoration:none;white-space:nowrap;border:1px solid var(--line-bright);padding:9px 14px;}
+.pub-doi:hover{border-color:var(--signal);}
+@media(max-width:600px){.pub{grid-template-columns:1fr;}}
+
+/* ---------- skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+@media(max-width:760px){.skill-grid{grid-template-columns:1fr;}}
+.skill-col{background:var(--panel);padding:26px 24px;}
+.skill-col h4{font-family:var(--mono);font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:16px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-tags span{
+  font-size:13px;color:var(--text-dim);
+  border:1px solid var(--line-bright);padding:6px 12px;
+}
+
+/* ---------- footer/contact ---------- */
+footer{padding:80px 0 48px;border-top:1px solid var(--line);}
+.contact-cta{
+  font-family:var(--display);
+  font-size:clamp(30px,5vw,52px);
+  font-weight:700;line-height:1.1;margin-bottom:36px;max-width:760px;
+}
+.contact-cta span{color:var(--amber);}
+.contact-links{display:flex;gap:32px;flex-wrap:wrap;margin-bottom:56px;}
+.contact-links a{font-family:var(--mono);font-size:14px;text-decoration:none;color:var(--text-dim);border-bottom:1px solid var(--line-bright);padding-bottom:4px;transition:color .2s,border-color .2s;}
+.contact-links a:hover{color:var(--amber);border-color:var(--amber);}
+.foot-bottom{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--text-faint);flex-wrap:wrap;gap:10px;}
+
+/* fade-in on scroll */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>SAVLE.SYS</div>
+    <div class="navlinks">
+      <a href="#about"><span class="num">01</span>About</a>
+      <a href="#experience"><span class="num">02</span>Experience</a>
+      <a href="#projects"><span class="num">03</span>Projects</a>
+      <a href="#publications"><span class="num">04</span>Papers</a>
+      <a href="#skills"><span class="num">05</span>Skills</a>
+      <a href="#contact"><span class="num">06</span>Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;padding-top:64px;">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">// Robotics Engineer | Robotics Software Developer</div>
+        <h1 class="name">Sakshi<br><span>Savle</span></h1>
+        <div class="role">B.E. CSE (AI &amp; ML) — building robots that detect, decide, and move on their own.</div>
+        <p class="hero-desc">I design and physically build embedded, vision-guided robotic systems — from AUVs to pick-and-place arms — then take them all the way from schematic to a robot that works on a table in front of you. Two published papers, three hands-on internships, zero purely theoretical projects.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn primary">View Projects ↓</a>
+          <a href="mailto:sakshisawale2004@gmail.com" class="btn">Email Me</a>
+          <a href="https://www.linkedin.com/in/sakshi-savle-192a652a6" target="_blank" rel="noopener" class="btn">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="terminal reveal">
+        <div class="bar"><span></span><span></span><span></span>&nbsp;status.log</div>
+        <div class="body">
+          <div class="row"><span>education</span><b>B.E. CSE (AI&amp;ML), 2026</b></div>
+          <div class="row"><span>cgpa</span><b>9.2 / 10.00</b></div>
+          <div class="row"><span>papers_published</span><b class="ok">2 · IRJIET</b></div>
+          <div class="row"><span>internships</span><b>3 completed</b></div>
+          <div class="row"><span>flagship_builds</span><b>ROBONEX, ECO EYE</b></div>
+          <div class="row"><span>core_stack</span><b>ROS2 · Robotics · Embedding</b></div>
+          <div class="row"><span>status</span><b class="ok">● open to robotics roles</b></div>
+          <div class="prompt">sakshisawale2004@gmail.com <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="tag">01 / About</div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a B.E. Computer Science &amp; Engineering student specialized in AI &amp; ML at Smt. Indira Gandhi College of Engineering, Navi Mumbai — graduated <b>June 2026</b> with a <b>9.2 CGPA</b>.</p>
+        <p>My work sits at the intersection of embedded hardware and machine learning: sensor integration, ROS2 navigation stacks, computer vision pipelines, and the inverse kinematics that make a gripper actually pick something up. I've taken that from a college lab to an offline robotics internship building <b>AUV systems</b> at Gofloat, and into two peer-reviewed IRJIET publications.</p>
+        <p>I care less about demos that look good in a slide, and more about systems that survive continuous testing under real conditions — which is why almost everything below has a working, physically-built version behind it.</p>
+      </div>
+      <div class="stat-block reveal">
+        <div class="stat"><div class="n">9.2</div><div class="l">CGPA / 10.00</div></div>
+        <div class="stat"><div class="n">02</div><div class="l">Published Papers</div></div>
+        <div class="stat"><div class="n">03</div><div class="l">Internships</div></div>
+        <div class="stat"><div class="n">4-DOF</div><div class="l">Arm Built</div></div>
+        <div class="stat"><div class="n">20</div><div class="l">Species Classes — ECO EYE</div></div>
+        <div class="stat"><div class="n">2026</div><div class="l">Graduated</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head">
+      <div>
+        <div class="tag">02 / Experience</div>
+        <h2 class="sec-title">Where I've built things</h2>
+      </div>
+      <div class="sec-note">Offline and remote internships spanning AUV robotics, data science, and applied ML.</div>
+    </div>
+    <div class="exp-list reveal">
+      <div class="exp-item">
+        <div class="when">AUG 2025 —<br>JAN 2026</div>
+        <div>
+          <div class="role-name">Robotics Intern</div>
+          <div class="org">GoFloat Technologies Pvt. Ltd. · Offline</div>
+        </div>
+        <div class="desc">
+          <ul>
+            <li>Worked on AUV system integration — IMU, depth, and DVL sensor physics and programming.</li>
+            <li>Contributed to ROS-based robotic system development and Gazebo simulation/validation.</li>
+            <li>Helped build a Ground Control Station (GCS) for monitoring and controlling AUV operations.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="when">JAN 2025 —<br>MAR 2025</div>
+        <div>
+          <div class="role-name">Data Science Intern</div>
+          <div class="org">ExcelR Technologies · Remote</div>
+        </div>
+        <div class="desc">
+          <ul>
+            <li>Data preprocessing, EDA, and visualization using Pandas, NumPy, Matplotlib, Seaborn.</li>
+            <li>Built and evaluated ML models with Scikit-learn on real-world datasets.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="when">JUN 2024 —<br>JUL 2024</div>
+        <div>
+          <div class="role-name">Machine Learning Intern</div>
+          <div class="org">Cognifyz Technologies · Remote</div>
+        </div>
+        <div class="desc">
+          <ul>
+            <li>Foundational work in supervised/unsupervised learning, preprocessing, and model evaluation.</li>
+            <li>Explored NumPy, Pandas, Matplotlib, and TensorFlow for data manipulation and modeling.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <div>
+        <div class="tag">03 / Selected Builds</div>
+        <h2 class="sec-title">Projects</h2>
+      </div>
+      <div class="sec-note">Physically implemented, continuously tested — footage and figures pulled straight from testing.</div>
+    </div>
+
+    <!-- ROBONEX -->
+    <div class="project reveal">
+      <div class="project-head">
+        <h3>ROBONEX — AI-Powered Pick &amp; Place Robot</h3>
+        <div class="stack">
+          <span class="chip">Arduino Uno</span>
+          <span class="chip">Raspberry Pi 4B</span>
+          <span class="chip">OpenCV</span>
+          <span class="chip">YOLOv8</span>
+          <span class="chip">4-DOF IK</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">A four-wheel-drive mobile robot that <b>detects a target object with vision, navigates to it while avoiding obstacles, and picks it up with a 4-DOF gripper</b> to place it at a defined goal — with zero manual intervention. Built on Arduino + Raspberry Pi with a custom-trained YOLOv8 model for object detection, synchronized with inverse-kinematic gripper control. Published in IRJIET, Vol. 9, Dec 2025.</p>
+        <div class="project-media">
+          <div class="media-frame video-frame" onclick="playVid(this)">
+            <img src="assets/img/video-thumb-full.jpg" alt="Robonex full testing video thumbnail">
+            <video playsinline preload="none" src="assets/video/robonex-full-testing.mp4"></video>
+            <div class="playbtn"><div class="circle"></div></div>
+            <div class="cap">▶ Full system test · 16s</div>
+          </div>
+          <div class="media-frame video-frame" onclick="playVid(this)">
+            <img src="assets/img/video-thumb-phase.jpg" alt="Robonex testing phase video thumbnail">
+            <video playsinline preload="none" src="assets/video/robonex-testing-phase.mp4"></video>
+            <div class="playbtn"><div class="circle"></div></div>
+            <div class="cap">▶ Testing phase · 20s</div>
+          </div>
+          <div class="media-frame">
+            <img src="assets/img/robonex-final.jpg" alt="Robonex assembled robot">
+            <div class="cap">Assembled 4-DOF pick &amp; place robot</div>
+          </div>
+          <div class="media-frame">
+            <img src="assets/img/robonex-testing.jpg" alt="Robonex vision + control terminal output during testing">
+            <div class="cap">Vision + serial control output while testing</div>
+          </div>
+        </div>
+        <div class="phase-list">
+          <div class="phase"><div class="ph-num">PHASE 01</div><div class="ph-title">Navigation &amp; Obstacle Avoidance</div><div class="ph-desc">IR path-following + ultrasonic obstacle detection driving real-time motor control.</div></div>
+          <div class="phase"><div class="ph-num">PHASE 02</div><div class="ph-title">Vision &amp; Inter-Controller Comms</div><div class="ph-desc">Custom YOLOv8 on Raspberry Pi for object detection, serial-linked to Arduino actuation.</div></div>
+          <div class="phase"><div class="ph-num">PHASE 03</div><div class="ph-title">Gripper &amp; Calibration</div><div class="ph-desc">4-DOF gripper with inverse kinematics, synchronized to navigation and vision.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ECO EYE -->
+    <div class="project reveal">
+      <div class="project-head">
+        <h3>ECO EYE — AI-Powered Species Recognition</h3>
+        <div class="stack">
+          <span class="chip">CNN</span>
+          <span class="chip">TensorFlow</span>
+          <span class="chip">Transfer Learning</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">A CNN-based system that identifies plant and animal species from an image, then serves back real-time information on <b>taxonomy, habitat, population status, and ecological role</b> — aimed at students, conservationists, and anyone curious about the nature around them. Trained on 20 classes (10 plant, 10 animal) with a 70:15:15 split, Adam optimizer, and early stopping. Published in IRJIET, Vol. 8, Sept 2024.</p>
+        <div class="project-media">
+          <div class="media-frame">
+            <img src="assets/img/ecoeye-app.jpg" alt="ECO EYE application output identifying a goat">
+            <div class="cap">Live species identification output</div>
+          </div>
+          <div class="media-frame">
+            <img src="assets/img/ecoeye-accuracy.jpg" alt="Model accuracy curve">
+            <div class="cap">Train / validation accuracy — 50 epochs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Path Smoothing -->
+    <div class="project reveal">
+      <div class="project-head">
+        <h3>Path Smoothing &amp; Trajectory Control</h3>
+        <div class="stack">
+          <span class="chip">ROS2</span>
+          <span class="chip">Gazebo</span>
+          <span class="chip">TurtleBot3</span>
+          <span class="chip">Python</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <p class="project-desc">Converts discrete 2D waypoints into smooth, continuous trajectories for a differential-drive robot. Implements time-parameterized velocity profiles (trapezoidal/constant) and a tracking controller outputting velocity commands, simulated end-to-end in ROS2 + Gazebo with modular, documented code.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="sec-head">
+      <div>
+        <div class="tag">04 / Publications</div>
+        <h2 class="sec-title">Research Papers</h2>
+      </div>
+      <div class="sec-note">Both published in the International Research Journal of Innovations in Engineering and Technology (IRJIET).</div>
+    </div>
+    <div class="reveal">
+      <div class="pub">
+        <div>
+          <div class="pub-meta">IRJIET · Vol 9, Issue 12 · Dec 2025</div>
+          <div class="pub-title">ROBONEX — The AI Powered Pick &amp; Place Robot</div>
+          <div class="pub-authors">Sakshi Savle, Tanisha Maurya, Sakshi Gorave, Prof. Manisha Hatkar</div>
+        </div>
+        <a class="pub-doi" href="https://irjiet.com/article/ROBONEX-The-AI-Powered-Pick-Place-Robot/3146" target="_blank" rel="noopener">DOI: 10.47001/IRJIET/2025.912008 ↗</a>
+      </div>
+      <div class="pub">
+        <div>
+          <div class="pub-meta">IRJIET · Vol 8, Issue 9 · Sept 2024</div>
+          <div class="pub-title">ECO EYE — AI Powered Species Recognition System</div>
+          <div class="pub-authors">Sakshi Savle, Madhumita Ghosh, Tanisha Maurya, Harshna Patil, Prof. Vandana Shinde</div>
+        </div>
+        <a class="pub-doi" href="https://share.google/aLSS5d94eACYgZfRc" target="_blank" rel="noopener">DOI: 10.47001/IRJIET/2024.809027 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="tag">05 / Toolset</div>
+    <h2 class="sec-title" style="margin-bottom:40px;">Skills &amp; Stack</h2>
+    <div class="skill-grid reveal">
+      <div class="skill-col">
+        <h4>Robotics &amp; Embedded</h4>
+        <div class="skill-tags">
+          <span>ROS2</span><span>Gazebo</span><span>Nav2</span><span>URDF</span><span>RViz2</span>
+          <span>MuJoCo</span><span>Arduino</span><span>Raspberry Pi</span><span>STM32</span>
+          <span>IMU / DVL / Ultrasonic</span><span>I2C · UART · SPI · MQTT</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h4>AI / Machine Learning</h4>
+        <div class="skill-tags">
+          <span>TensorFlow</span><span>OpenCV</span><span>CNN</span><span>YOLOv8</span>
+          <span>Scikit-learn</span><span>NumPy</span><span>Pandas</span><span>Seaborn</span>
+          <span>EDA</span><span>Model Evaluation</span>
+        </div>
+      </div>
+      <div class="skill-col">
+        <h4>Languages &amp; Tools</h4>
+        <div class="skill-tags">
+          <span>Python</span><span>C / C++</span><span>Git</span><span>CI/CD</span>
+          <span>Django</span><span>Linux</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <div class="tag">06 / Contact</div>
+    <div class="contact-cta">Looking for a robotics &amp; AI/ML engineer who ships <span>working hardware</span>, not just notebooks?</div>
+    <div class="contact-links">
+      <a href="mailto:sakshisawale2004@gmail.com">sakshisawale2004@gmail.com</a>
+      <a href="tel:+918484901370">+91 84849 01370</a>
+      <a href="https://www.linkedin.com/in/sakshi-savle-192a652a6" target="_blank" rel="noopener">linkedin.com/in/sakshi-savle</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Sakshi Savle</span>
+      <span>Navi Mumbai, India</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+function playVid(frame){
+  const img = frame.querySelector('img');
+  const video = frame.querySelector('video');
+  const btn = frame.querySelector('.playbtn');
+  img.style.display='none';
+  btn.style.display='none';
+  video.style.display='block';
+  video.controls = true;
+  video.play();
+  frame.classList.remove('video-frame');
+  frame.onclick = null;
+}
+
+// scroll reveal
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
